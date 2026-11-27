@@ -1,0 +1,11 @@
+algorithm,seed,success,steps,return
+Q-learning,100,1,20,-9.0
+SARSA,100,1,20,-9.0
+Q-learning,101,1,20,-9.0
+SARSA,101,1,20,-9.0
+Q-learning,102,1,20,-9.0
+SARSA,102,1,20,-9.0
+Q-learning,103,1,20,-9.0
+SARSA,103,1,20,-9.0
+Q-learning,104,1,20,-9.0
+SARSA,104,1,20,-9.0

@@ -1,0 +1,28 @@
+\section{Introduction and Background}
+\label{sec:introduction}
+
+\subsection{Motivation}
+Reinforcement learning (RL) studies how an agent can learn to make sequential decisions by interacting with an environment and receiving rewards or penalties. Grid-world tasks provide a compact setting in which the agent must learn a route to a goal while respecting environmental constraints.
+
+This project uses a grid world containing obstacles to study how two temporal-difference control algorithms learn goal-directed behavior. The task is intentionally designed to be larger than a $7\times 9$ grid, as required by the project instructions.
+
+\subsection{Background}
+The agent is modeled as a Markov decision process (MDP), represented by the tuple
+\[
+\mathcal{M}=(\mathcal{S},\mathcal{A},P,R,\gamma),
+\]
+where $\mathcal{S}$ is the state space, $\mathcal{A}$ is the action space, $P$ is the transition function, $R$ is the reward function, and $\gamma$ is the discount factor.
+
+Q-learning is an off-policy temporal-difference method. SARSA is an on-policy temporal-difference method. Both estimate action values, but they use different target values during learning. This project compares their learning behavior under the same environment and experimental conditions.
+
+\subsection{Project Aims}
+The objectives of this project are:
+\begin{enumerate}[label=\arabic*.]
+    \item Implement Q-learning and SARSA for a grid-world goal-searching problem.
+    \item Derive the optimal state-value or action-value solution for the designed environment.
+    \item Compare the algorithms using learning curves, goal-reaching performance, and value-estimation error.
+    \item Discuss the observed differences and limitations.
+\end{enumerate}
+
+\subsection{Research Question}
+How do Q-learning and SARSA differ in learning efficiency and goal-searching performance in a grid world containing obstacles?

@@ -1,0 +1,3 @@
+algorithm,success_rate_percent,mean_steps,mean_return,seeds
+Q-learning,100.0,20.0,-9.0,5
+SARSA,100.0,20.0,-9.0,5

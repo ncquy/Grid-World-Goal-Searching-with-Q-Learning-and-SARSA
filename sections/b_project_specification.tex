@@ -1,0 +1,101 @@
+\section{Project Specification}
+\label{sec:specification}
+
+\subsection{Problem Statement}
+An agent starts at a designated cell in a finite grid and must reach a goal cell. Some cells are blocked by obstacles and cannot be entered. The agent learns a policy through repeated interaction with the environment.
+
+\subsection{Environment Design}
+The environment is a $10\times 12$ grid. State coordinates are represented as $(r,c)$, where row and column indices begin at zero. The start state is $(0,0)$ and the goal state is $(9,11)$. The exact obstacle layout will be defined in the implementation and visualized in the final report.
+
+\begin{table}[H]
+\centering
+\caption{Environment specification}
+\label{tab:environment}
+\begin{tabular}{ll}
+\toprule
+Item & Definition \\
+\midrule
+Grid dimensions & $10\times 12$ \\
+Start state & $(0,0)$ \\
+Goal state & $(9,11)$ \\
+Actions & Up, Down, Left, Right \\
+Obstacle cells & To be specified in the implementation \\
+Transition model & Deterministic \\
+Discount factor & $\gamma=\text{[set value]}$ \\
+Step reward & $\text{[set value]}$ \\
+Goal reward & $\text{[set value]}$ \\
+Obstacle / invalid-move reward & $\text{[set value]}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{State, Action, and Reward}
+Each traversable cell corresponds to a state. At each step, the agent selects one of four cardinal actions. The transition function moves the agent to the adjacent cell if the move is valid. The handling of moves into obstacles or beyond the grid boundary will be specified consistently in the code and experiments.
+
+The reward function is designed to encourage reaching the goal while discouraging unnecessarily long paths. The final reward values will be reported here after the environment implementation is fixed.
+
+\subsection{Algorithms}
+\subsubsection{Q-learning}
+Q-learning updates the action-value estimate using the maximum estimated value at the next state:
+\[
+Q(s_t,a_t)\leftarrow Q(s_t,a_t)+\alpha
+\left[r_{t+1}+\gamma\max_a Q(s_{t+1},a)-Q(s_t,a_t)\right].
+\]
+For a terminal transition, the next-state value is set to zero.
+
+\subsubsection{SARSA}
+SARSA updates the action-value estimate using the next action actually selected by the behavior policy:
+\[
+Q(s_t,a_t)\leftarrow Q(s_t,a_t)+\alpha
+\left[r_{t+1}+\gamma Q(s_{t+1},a_{t+1})-Q(s_t,a_t)\right].
+\]
+For a terminal transition, the next-action value is set to zero.
+
+\subsection{Pseudocode}
+\subsubsection{Q-learning}
+\begin{lstlisting}[caption={Q-learning pseudocode}]
+Initialize Q(s,a) arbitrarily for all states and actions
+For each episode:
+    Initialize state s
+    While s is not terminal:
+        Choose a from s using an epsilon-greedy policy
+        Execute a; observe reward r and next state s'
+        If s' is terminal:
+            target = r
+        Else:
+            target = r + gamma * max_a' Q(s', a')
+        Q(s,a) = Q(s,a) + alpha * (target - Q(s,a))
+        s = s'
+\end{lstlisting}
+
+\subsubsection{SARSA}
+\begin{lstlisting}[caption={SARSA pseudocode}]
+Initialize Q(s,a) arbitrarily for all states and actions
+For each episode:
+    Initialize state s
+    Choose a from s using an epsilon-greedy policy
+    While s is not terminal:
+        Execute a; observe reward r and next state s'
+        If s' is terminal:
+            target = r
+            Update Q(s,a) using target
+            End episode
+        Else:
+            Choose a' from s' using epsilon-greedy policy
+            target = r + gamma * Q(s',a')
+            Q(s,a) = Q(s,a) + alpha * (target - Q(s,a))
+            s = s'; a = a'
+\end{lstlisting}
+
+\subsection{Theoretical Solution}
+The optimal value table will be derived from the finalized grid and reward specification. For a deterministic environment with a terminal goal and a constant reward of $-1$ per valid move, the optimal value of a state whose shortest-path distance to the goal is $d(s)$ is
+\[
+V^*(s)=-\sum_{k=0}^{d(s)-1}\gamma^k
+      =-\frac{1-\gamma^{d(s)}}{1-\gamma},
+\]
+for $\gamma\ne 1$, with $V^*(s_{\text{goal}})=0$. This expression applies only if the reward specification is exactly as stated; if the implementation uses a separate goal reward or other transition penalties, the theoretical values must be derived from that reward function instead.
+
+The final report will include the complete theoretical $V^*$ table or $Q^*$ table for all traversable states, with obstacle cells clearly marked. The table will be computed from the finalized environment rather than entered manually.
+
+\subsection{Expected Solution}
+The expected solution is a learned policy that reaches the goal while avoiding obstacles. The theoretical shortest path and optimal value table provide reference points for evaluating the learned policies.

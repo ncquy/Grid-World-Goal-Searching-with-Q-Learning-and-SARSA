@@ -1,0 +1,90 @@
+\section{Implementation}
+\label{sec:implementation}
+
+\subsection{Software and Experimental Setup}
+The algorithms will be implemented in Python in a Google Colab or Jupyter Notebook. The environment, training settings, and evaluation procedure will be held constant when comparing Q-learning and SARSA.
+
+\begin{table}[H]
+\centering
+\caption{Experimental settings}
+\label{tab:settings}
+\begin{tabular}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+Learning rate ($\alpha$) & \text{[fill after implementation]} \\
+Discount factor ($\gamma$) & \text{[fill after implementation]} \\
+Exploration rate ($\epsilon$) & \text{[fill after implementation]} \\
+Exploration schedule & \text{[fill after implementation]} \\
+Number of training episodes & \text{[fill after implementation]} \\
+Maximum steps per episode & \text{[fill after implementation]} \\
+Random seeds / repetitions & \text{[fill after implementation]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Input Sequence and Output}
+\textbf{Inputs:} grid dimensions, obstacle coordinates, start and goal states, reward settings, learning parameters, and random seed.
+
+\textbf{Training sequence:} initialize the Q-table; repeatedly reset the agent to the start; select actions using an epsilon-greedy policy; apply transitions and rewards; update the Q-table; and record episode-level metrics.
+
+\textbf{Outputs:} learned Q-tables and policies, goal-reaching paths, episode rewards, steps-to-goal, success rates, and value-estimation errors.
+
+\subsection{Evaluation Metrics}
+The following metrics will be used:
+\begin{itemize}
+    \item \textbf{Steps to Goal:} number of actions required to reach the goal during evaluation.
+    \item \textbf{Episode Return:} cumulative reward collected during an episode.
+    \item \textbf{Success Rate:} fraction of evaluation episodes that reach the goal within the step limit.
+    \item \textbf{Learning Curve:} episode return and/or steps-to-goal over training.
+    \item \textbf{Sum of Squared Error (SSE):} discrepancy between the learned state values and the theoretical values.
+\end{itemize}
+
+When comparing value estimates, the learned state value will be defined as
+\[
+V_{\text{learned}}(s)=\max_a Q(s,a),
+\]
+and the SSE will be calculated over the set of traversable states:
+\[
+\mathrm{SSE}=\sum_{s\in\mathcal{S}_{\mathrm{valid}}}
+\left(V^*(s)-V_{\text{learned}}(s)\right)^2.
+\]
+The theoretical values and learned values must use the same reward convention and terminal-state treatment.
+
+\subsection{Results}
+Results will be inserted after the notebook has been executed. Figures should include the grid layout and learned path, training curves, and a comparison of final evaluation metrics.
+
+\begin{figure}[H]
+    \centering
+    % Replace with the exported grid visualization.
+    \fbox{\parbox[c][1.8in][c]{0.85\linewidth}{\centering Placeholder: grid world and learned paths}}
+    \caption{Grid-world layout and learned paths for Q-learning and SARSA.}
+    \label{fig:grid-paths}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    % Replace with the exported learning curve.
+    \fbox{\parbox[c][1.8in][c]{0.85\linewidth}{\centering Placeholder: training learning curves}}
+    \caption{Learning curves for Q-learning and SARSA.}
+    \label{fig:learning-curves}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Final evaluation results}
+\label{tab:results}
+\begin{tabular}{lcc}
+\toprule
+Metric & Q-learning & SARSA \\
+\midrule
+Success rate (\%) & \text{[TBD]} & \text{[TBD]} \\
+Mean steps to goal & \text{[TBD]} & \text{[TBD]} \\
+Mean episode return & \text{[TBD]} & \text{[TBD]} \\
+Value SSE & \text{[TBD]} & \text{[TBD]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Discussion}
+Discuss the results in relation to the algorithms' update targets and the exploration policy. Explain whether the observed results agree with the theoretical expectations, and identify possible causes of variation across runs. Avoid drawing conclusions from a single training run if repeated runs are available.
